@@ -47,3 +47,4 @@ router bgp 1001
 R15(config-router)#neighbor 20.20.0.241 remote-as 1001
 R15(config-router)#neighbor 20.20.0.241 update-source Loopback0
 ```
+####   2. Настроите iBGP в провайдере Триада, с использованием RR.
