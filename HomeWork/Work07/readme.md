@@ -48,3 +48,19 @@ R15(config-router)#neighbor 20.20.0.241 remote-as 1001
 R15(config-router)#neighbor 20.20.0.241 update-source Loopback0
 ```
 ####   2. Настроите iBGP в провайдере Триада, с использованием RR.
+Назначим маршрутизатору R23 роль Route Reflector
+После настройки eBGP конфигурация router bgp 520 на маршрутизаторе R23 выглядит следующим образом:
+```
+router bgp 520
+bgp router-id 192.168.0.97
+bgp log-neighbor-changes
+network 20.20.0.192 mask 255.255.255.192
+network 20.20.0.196 mask 255.255.255.252
+network 20.20.0.200 mask 255.255.255.252
+network 20.20.0.204 mask 255.255.255.252
+neighbor 20.20.0.198 remote-as 101
+```
+Донастроим его как RR
+```
+
+```
