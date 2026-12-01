@@ -12,4 +12,38 @@
 
 ![Схема лабораторной работы](СхемаДЗ.png)
 
-
+####  1. Настроите iBGP в офисом Москва между маршрутизаторами R14 и R15.
+После настройки eBGP конфигурация router bgp 1001 на маршрутизаторе R14 выглядит следующим образом:
+```
+router bgp 1001
+ bgp router-id 192.168.0.3
+ bgp log-neighbor-changes
+ network 20.20.0.0 mask 255.255.255.224
+ network 20.20.0.4 mask 255.255.255.252
+ network 20.20.0.8 mask 255.255.255.252
+ network 20.20.0.16 mask 255.255.255.252
+ network 20.20.0.240 mask 255.255.255.252
+ neighbor 20.20.0.129 remote-as 101
+```
+Добавляем настройки iBGP
+```
+R14(config-router)#neighbor 20.20.0.242 remote-as 1001
+R14(config-router)#neighbor 20.20.0.242 update-source Loopback0
+```
+После настройки eBGP конфигурация router bgp 1001 на маршрутизаторе R15 выглядит следующим образом:
+```
+router bgp 1001
+ bgp router-id 192.168.0.2
+ bgp log-neighbor-changes
+ network 20.20.0.0 mask 255.255.255.224
+ network 20.20.0.12 mask 255.255.255.252
+ network 20.20.0.20 mask 255.255.255.252
+ network 20.20.0.24 mask 255.255.255.252
+ network 20.20.0.240 mask 255.255.255.252
+ neighbor 20.20.0.137 remote-as 301
+```
+Добавляем настройки iBGP
+```
+R15(config-router)#neighbor 20.20.0.241 remote-as 1001
+R15(config-router)#neighbor 20.20.0.241 update-source Loopback0
+```
