@@ -62,5 +62,19 @@ neighbor 20.20.0.198 remote-as 101
 ```
 Донастроим его как RR
 ```
-
+R23(config-router)#bgp cluster-id 192.168.0.97
+R23(config-router)#bgp client-to-client reflection
+R23(config-router)#network 192.168.0.97 mask 255.255.255.255
+R23(config-router)#neighbor 192.168.0.99 remote-as 520
+R23(config-router)#neighbor 192.168.0.99 update-source Loopback0
+R23(config-router)#neighbor 192.168.0.99 route-reflector-client
+R23(config-router)#neighbor 192.168.0.100 remote-as 520
+R23(config-router)#neighbor 192.168.0.100 update-source Loopback0
+R23(config-router)##neighbor 192.168.0.100 route-reflector-client
+```
+Назначим R26 iBGP клиентом
+```
+R26(config-router)#network 192.168.0.100 mask 255.255.255.255
+R26(config-router)#neighbor 192.168.0.97 remote-as 520
+R26(config-router)#neighbor 192.168.0.97 update-source Loopback0
 ```
