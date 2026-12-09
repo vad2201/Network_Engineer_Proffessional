@@ -72,9 +72,32 @@ R23(config-router)#neighbor 192.168.0.100 remote-as 520
 R23(config-router)#neighbor 192.168.0.100 update-source Loopback0
 R23(config-router)##neighbor 192.168.0.100 route-reflector-client
 ```
+Назначим R24 iBGP клиентом
+```
+R24(config-router)#network 192.168.0.99 mask 255.255.255.255
+R24(config-router)#neighbor 192.168.0.97 remote-as 520
+R24(config-router)#neighbor 192.168.0.97 update-source Loopback0
+R24(config-router)# neighbor 192.168.0.97 next-hop-self
+```
+Назначим R25 iBGP клиентом
+```
+R25(config-router)#router bgp 520
+R25(config-router)# bgp router-id 192.168.0.98
+R25(config-router)# bgp log-neighbor-changes
+R25(config-router)# network 20.20.0.192 mask 255.255.255.192
+R25(config-router)# network 20.20.0.204 mask 255.255.255.252
+R25(config-router)# network 20.20.0.220 mask 255.255.255.252
+R25(config-router)# network 20.20.0.224 mask 255.255.255.252
+R25(config-router)# network 20.20.0.228 mask 255.255.255.252
+R25(config-router)#network 192.168.0.98 mask 255.255.255.255
+R25(config-router)#neighbor 192.168.0.97 remote-as 520
+R25(config-router)#neighbor 192.168.0.97 update-source Loopback0
+R25(config-router)#neighbor 192.168.0.97 next-hop-self
+```
 Назначим R26 iBGP клиентом
 ```
 R26(config-router)#network 192.168.0.100 mask 255.255.255.255
 R26(config-router)#neighbor 192.168.0.97 remote-as 520
 R26(config-router)#neighbor 192.168.0.97 update-source Loopback0
+R26(config-router)# neighbor 192.168.0.97 next-hop-self
 ```
