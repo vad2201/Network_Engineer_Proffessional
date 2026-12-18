@@ -101,3 +101,38 @@ R26(config-router)#neighbor 192.168.0.97 remote-as 520
 R26(config-router)#neighbor 192.168.0.97 update-source Loopback0
 R26(config-router)# neighbor 192.168.0.97 next-hop-self
 ```
+
+####   3. Настройте офиса Москва так, чтобы приоритетным провайдером стал Ламас.
+Проверяем работу перед настройкой
+```
+R14#trace 20.20.0.238
+Type escape sequence to abort.
+Tracing the route to 20.20.0.238
+VRF info: (vrf in name/id, vrf out name/id)
+  1 20.20.0.129 1 msec 0 msec 0 msec
+  2 20.20.0.197 [AS 520] 1 msec 0 msec 1 msec
+  3 20.20.0.202 [AS 520] 0 msec 1 msec 0 msec
+  4  *  *  *
+  5 20.20.0.238 [AS 520] 2 msec *  3 msec
+```
+Для настройки используем изменение свойства LOCAL_PREF.
+Создаем route-map и вешаем его на вход соседа
+```
+R15(config)#route-map Lamas-In permit 10
+R15(config-route-map)#set local-preference 200
+R15(config)#router bgp 1001
+R15(config-router)# neighbor 20.20.0.137 route-map Lamas-In in
+```
+Проверяем работу после введения правила
+```
+R14#trace 20.20.0.238
+Type escape sequence to abort.
+Tracing the route to 20.20.0.238
+VRF info: (vrf in name/id, vrf out name/id)
+  1 20.20.0.242 1 msec 0 msec 0 msec
+  2 20.20.0.137 0 msec 1 msec 0 msec
+  3 20.20.0.209 [AS 301] 0 msec 1 msec 0 msec
+  4  *  *  *
+  5 20.20.0.238 [AS 520] 3 msec *  4 msec
+```
+
