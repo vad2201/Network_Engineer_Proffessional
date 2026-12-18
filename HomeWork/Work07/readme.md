@@ -274,4 +274,28 @@ B        192.168.100.0/24 [20/0] via 20.20.0.237, 00:13:36
 B        192.168.100.0/27 [20/0] via 20.20.0.237, 00:13:36
                           [20/0] via 20.20.0.213, 00:13:36
 ```
-
+####  1. Проверим связанность подсистем
+Для отправной точки возьмем маршрутизатор R14
+```
+R14#ping 20.20.0.198
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 20.20.0.198, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/1/1 ms
+R14#ping 20.20.0.210
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 20.20.0.210, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/1/1 ms
+R14#ping 20.20.0.201
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 20.20.0.201, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/1/1 ms
+R14#ping 20.20.0.214
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 20.20.0.214, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/1/1 ms
+```
+Из Москвы доступны подсистемы Киторн, Ламас, Триада, Санкт-Петербург.
