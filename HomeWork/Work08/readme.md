@@ -35,5 +35,21 @@ R18(config-router)#neighbor 20.20.0.237 prefix-list SPB out
 ```
 R22(config)#ip prefix-list Default seq 10 Permit 0.0.0.0/0
 R22(config)#router bgp 101
+R22(config-router)#neighbor 20.20.0.130 default-originate
 R22(config-router)# neighbor 20.20.0.130 prefix-list Default out
 ```
+####  4. Настроить провайдера Ламас так, чтобы в офис Москва отдавался только маршрут по умолчанию и префикс офиса С.-Петербург.
+```
+R21(config)#router bgp 301
+R21(config-router)#neighbor 20.20.0.138 default-originate
+R21(config-router)#neighbor 20.20.0.138 soft-reconfiguration inbound
+R21(config-router)#neighbor 20.20.0.138 filter-list 1 out
+R21(config-router)#exit
+R21(config)#ip as-path access-list 1 permit _2042$
+```
+
+
+
+
+
+
