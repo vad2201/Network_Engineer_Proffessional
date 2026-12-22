@@ -32,4 +32,8 @@ R18(config-router)#neighbor 20.20.0.213 prefix-list SPB out
 R18(config-router)#neighbor 20.20.0.237 prefix-list SPB out
 ```
 ####  3. Настроить провайдера Киторн так, чтобы в офис Москва отдавался только маршрут по умолчанию.
-
+```
+R22(config)#ip prefix-list Default seq 10 Permit 0.0.0.0/0
+R22(config)#router bgp 101
+R22(config-router)# neighbor 20.20.0.130 prefix-list Default out
+```
